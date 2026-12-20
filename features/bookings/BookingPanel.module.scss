@@ -1,0 +1,149 @@
+.panel {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-float);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.base {
+  display: grid;
+
+  span {
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+
+  strong {
+    font-size: 1.375rem;
+  }
+}
+
+.seats {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--success-ink);
+}
+
+.full {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--danger-ink);
+}
+
+.services {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+
+  legend {
+    float: left; // keeps legend inside the fieldset's padding box
+    width: 100%;
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  &:disabled .service {
+    cursor: not-allowed;
+    color: var(--ink-3);
+  }
+}
+
+.service {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--accent);
+  }
+
+  &:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--tint);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.svText {
+  display: grid;
+  font-size: 0.9375rem;
+
+  small {
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+}
+
+.svPrice {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-strong);
+
+  span {
+    font-weight: 700;
+  }
+
+  strong {
+    font-size: 1.5rem;
+    color: var(--accent);
+    // Re-keyed on change: a short settle confirms the new total.
+    animation: settle 250ms var(--ease-out);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+}
+
+.booked {
+  display: grid;
+  gap: 8px;
+}
+
+.note {
+  margin-top: -8px;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  text-align: center;
+}

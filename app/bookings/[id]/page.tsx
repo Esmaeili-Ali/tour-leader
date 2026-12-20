@@ -4,9 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { requireUser } from "@/lib/auth";
-import { durationLabel, faDate, faDateTime, toman } from "@/lib/format";
+import { durationLabel, faDate, faDateTime, faNum, toman } from "@/lib/format";
 import { getMyBooking } from "@/features/bookings/queries";
-import { BookingBadge } from "@/features/bookings/status";
+import { BookingBadge, CANCEL_CUTOFF_DAYS, canUserCancel } from "@/features/bookings/status";
+import { CancelBooking } from "@/features/bookings/CancelBooking";
 import s from "./page.module.scss";
 
 export const metadata: Metadata = { title: "جزئیات رزرو" };
@@ -108,7 +109,13 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
         <Link href="/dashboard" className="btn btn-ghost">
           بازگشت به سفرهای من
         </Link>
+        {canUserCancel(booking) && <CancelBooking bookingId={booking.id} />}
       </div>
+      {booking.status === "CONFIRMED" && !canUserCancel(booking) && tour.departureAt > new Date() && (
+        <p className="hint" style={{ marginTop: 8 }}>
+          لغو رزرو تا {faNum(CANCEL_CUTOFF_DAYS)} روز پیش از حرکت امکان‌پذیر است.
+        </p>
+      )}
     </div>
   );
 }
