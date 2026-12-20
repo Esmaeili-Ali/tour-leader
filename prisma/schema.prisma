@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  TOUR_LEADER
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+enum TourStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+}
+
+enum Visibility {
+  PUBLIC
+  PRIVATE
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+// Profile fields live on User (spec allows combining User and UserProfile).
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(USER)
+  firstName    String
+  lastName     String
+  phone        String?
+  birthDate    DateTime? @db.Date
+  gender       Gender?
+  bio          String? // shown on tour pages for tour leaders
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  tours    Tour[]
+  bookings Booking[]
+}
+
+model Tour {
+  id             String     @id @default(cuid())
+  leaderId       String
+  title          String
+  description    String
+  origin         String
+  destination    String
+  stops          String[]
+  /// [{ title: string, description: string }] — one entry per day
+  itinerary      Json
+  departureAt    DateTime
+  returnAt       DateTime
+  transportation String
+  minCapacity    Int
+  maxCapacity    Int
+  basePrice      Int // Toman
+  requirements   String
+  visibility     Visibility @default(PUBLIC)
+  status         TourStatus @default(DRAFT)
+  coverImage     String
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  leader   User                  @relation(fields: [leaderId], references: [id], onDelete: Restrict)
+  services TourOptionalService[]
+  bookings Booking[]
+
+  @@index([status, visibility, departureAt])
+  @@index([leaderId])
+}
+
+model TourOptionalService {
+  id          String  @id @default(cuid())
+  tourId      String
+  title       String
+  description String?
+  price       Int // Toman
+
+  tour       Tour                     @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  selections BookingSelectedService[]
+
+  @@index([tourId])
+}
+
+model Booking {
+  id          String        @id @default(cuid())
+  userId      String
+  tourId      String
+  status      BookingStatus @default(CONFIRMED)
+  basePrice   Int // snapshot, Toman
+  totalPrice  Int // snapshot, Toman
+  createdAt   DateTime      @default(now())
+  cancelledAt DateTime?
+
+  user     User                     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  tour     Tour                     @relation(fields: [tourId], references: [id], onDelete: Restrict)
+  services BookingSelectedService[]
+
+  // A partial unique index (one CONFIRMED booking per user+tour) is added in the migration SQL.
+  @@index([tourId, status])
+  @@index([userId])
+}
+
+// Snapshot of a chosen service at booking time; survives later edits/deletes of the service.
+model BookingSelectedService {
+  id        String  @id @default(cuid())
+  bookingId String
+  serviceId String?
+  title     String
+  price     Int // Toman
+
+  booking Booking              @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  service TourOptionalService? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  @@index([bookingId])
+}
