@@ -1,0 +1,165 @@
+.flash {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+}
+
+.flashLink {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tableWrap {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+
+  th {
+    padding: 12px 16px;
+    background: var(--surface);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+    vertical-align: middle;
+  }
+
+  // Small screens: each row becomes a labelled card.
+  @media (max-width: 992px) {
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      padding: 16px;
+      border-top: 1px solid var(--line);
+
+      &:first-child {
+        border-top: 0;
+      }
+    }
+
+    td {
+      padding: 0;
+      border: 0;
+
+      &[data-label]:not(:first-child)::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        color: var(--ink-2);
+      }
+
+      &:first-child,
+      &:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
+
+.highlight td {
+  background: var(--tint);
+}
+
+.tourCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+
+  > div:last-child {
+    display: grid;
+  }
+}
+
+.thumb {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 48px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--tint);
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.title {
+  font-weight: 700;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.sub {
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.capacity {
+  display: grid;
+  gap: 4px;
+  min-width: 96px;
+}
+
+.bar {
+  display: block;
+  height: 4px;
+  border-radius: var(--r-sm);
+  background: var(--tint);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+  }
+}
+
+.min {
+  font-size: 0.75rem;
+  color: var(--warning-ink);
+}
+
+.actions {
+  white-space: nowrap;
+  text-align: end;
+
+  > * {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 992px) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 8px !important;
+    border-top: 1px solid var(--line) !important;
+  }
+}
