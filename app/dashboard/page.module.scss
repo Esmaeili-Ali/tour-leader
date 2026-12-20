@@ -1,0 +1,151 @@
+.flash {
+  margin-bottom: 24px;
+}
+
+.layout {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+
+  @media (min-width: 993px) {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+
+.h2 {
+  font-size: 1.125rem;
+  margin-bottom: 12px;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  padding-inline-end: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition:
+    border-color 150ms ease,
+    box-shadow 200ms var(--ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-float);
+
+      .chev {
+        transform: translateX(-4px);
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--tint);
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sub {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.end {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  font-size: 0.9375rem;
+
+  @media (max-width: 640px) {
+    grid-column: 2;
+    justify-items: start;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.chev {
+  color: var(--ink-3);
+  transition: transform 200ms var(--ease-out);
+
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+.profile {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+
+.profileHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+
+  dt {
+    color: var(--ink-2);
+    font-size: 0.875rem;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+}

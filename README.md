@@ -41,6 +41,7 @@ UPDATE "User" SET role = 'TOUR_LEADER' WHERE email = 'someone@example.com';
 | `npm run dev`       | Development server                    |
 | `npm run build`     | Production build                      |
 | `npm test`          | Small assertion checks                |
+| `npm run e2e`       | HTTP end-to-end checks against a running app (needs fresh seed; `BASE_URL` to override) |
 | `npm run db:migrate`| Create/apply a migration (development)|
 | `npm run db:setup`  | Apply migrations and seed             |
 
