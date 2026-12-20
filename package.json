@@ -12,7 +12,7 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:setup": "prisma migrate deploy && prisma db seed",
-    "test": "tsx lib/format.test.ts",
+    "test": "tsx lib/format.test.ts && tsx features/bookings/rules.test.ts",
     "e2e": "node scripts/e2e.mjs"
   },
   "dependencies": {
