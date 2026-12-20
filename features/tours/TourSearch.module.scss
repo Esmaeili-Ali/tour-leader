@@ -1,0 +1,54 @@
+.form {
+  display: grid;
+  gap: 12px;
+  align-items: end;
+
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (min-width: 993px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 16px;
+  }
+}
+
+.wide {
+  @media (min-width: 993px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr) auto;
+  }
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    padding: 0;
+    margin-bottom: 4px;
+  }
+}
+
+.priceRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+
+  @media (max-width: 992px) {
+    grid-column: 1 / -1;
+
+    :global(.btn-primary) {
+      flex: 1;
+    }
+  }
+}

@@ -1,0 +1,129 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+// Brand mark: two offset route dots joined by a dash, drawn in CSS.
+.mark {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 100%;
+    background: var(--bg);
+  }
+  &::before {
+    top: 5px;
+    inset-inline-start: 5px;
+  }
+  &::after {
+    bottom: 5px;
+    inset-inline-end: 5px;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.link {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: var(--r);
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  transition: color 150ms ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--ink);
+    }
+  }
+
+  &[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 700;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 12px;
+      bottom: -12px;
+      height: 2px;
+      background: var(--accent);
+    }
+  }
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--r);
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+  }
+}
+
+.userName,
+.hideSm {
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .bar {
+    gap: 8px;
+  }
+  .brand {
+    font-size: 1.125rem;
+  }
+  .link {
+    padding-inline: 8px;
+  }
+}
