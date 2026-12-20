@@ -48,7 +48,9 @@ ok(r.headers.get("location")?.endsWith("/dashboard"), "open redirect blocked");
 // ---------- Booking ----------
 const tourIdByTitle = async (title) => {
   const list = await (await get("/tours")).text();
-  return list.split("<article").find((a) => a.includes(title))?.match(/href="\/tours\/([a-z0-9]+)"/)?.[1];
+  // The rendered card title (`>title<`), then the closest tour link before it; ignores streamed RSC script copies.
+  const at = list.indexOf(`>${title}<`);
+  return at < 0 ? undefined : [...list.slice(0, at).matchAll(/href="\/tours\/([a-z0-9]+)"/g)].at(-1)?.[1];
 };
 /** Posts the booking form on a tour page; `services` are matched by their visible titles. */
 async function book(tourId, serviceTitles = [], ck = cookie) {
